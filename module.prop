@@ -3,4 +3,4 @@ name=Mic Fix
 version=v3.2
 versionCode=5
 author=Opening0
-description=Disables DEC0_BCS Switch cutout on amic2 so wired headset mic stays active continuously. HiFi mode for wired earphone playback and mic. Tap Action (or run action.sh) once to map your earphones' volume/play buttons.
+description=Keeps the wired headset mic active, HiFi earphone audio, and an Action to map earphone buttons.
