@@ -3,9 +3,9 @@ Fixes Microphone on certain wired earphones
 
 ## Requirements:
 
-Need root on device
-Need Magisk 
-Only works with AYN Odin 3
+•Need root on device
+•Need Magisk 
+•Only works with AYN Odin 3
 
 ## How To Use:
 
