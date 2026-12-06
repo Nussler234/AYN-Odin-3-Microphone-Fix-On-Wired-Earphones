@@ -1,0 +1,6 @@
+id=odin3_headset_fix
+name=Mic Fix
+version=v3.0
+versionCode=3
+author=Opening0
+description=Disables DEC0_BCS Switch cutout on amic2 so wired headset mic stays active continuously (buttons don't work)
