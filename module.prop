@@ -1,6 +1,6 @@
 id=odin3_headset_fix
 name=Mic Fix
-version=v3.1
-versionCode=4
+version=v3.2
+versionCode=5
 author=Opening0
-description=Disables DEC0_BCS Switch cutout on amic2 so wired headset mic stays active continuously. Tap Action (or run action.sh) once to map your earphones' volume/play buttons.
+description=Disables DEC0_BCS Switch cutout on amic2 so wired headset mic stays active continuously. HiFi mode for wired earphone playback and mic. Tap Action (or run action.sh) once to map your earphones' volume/play buttons.

@@ -26,3 +26,13 @@ The module includes a button mapper that records the codes your earphones actual
 
 If the mapper reports that no presses reached the kernel, or that two buttons send the same code, the kernel can't tell those buttons apart.
 A key layout can't fix that, and the mapper changes nothing.
+
+## Sound quality (v3.2)
+
+By default the Odin 3 runs the wired headphone amplifier in its ultra-low-power mode (`CLS_H_ULP`) and the earphone mic in low-power mode (`ADC_LP`).
+From v3.2 the module switches them to HiFi mode while wired earphones are in use:
+
+- Earphone playback uses `RX HPH Mode` = `CLS_H_HIFI`, for a lower noise floor and less distortion.
+- The earphone mic uses `TX1 MODE` = `ADC_HIFI`.
+
+The speakers and built-in mics are unchanged. The cost is slightly higher battery use while wired earphones are in use.
