@@ -52,30 +52,40 @@ DEV=${found%%|*}
 NAME=${found#*|}
 echo "- Headset button device: \"$NAME\" (/dev/input/$DEV)"
 
-ask PLAY "the MIDDLE (play/pause) button"
+ask PLAY "the MIDDLE (play/pause) button (don't press it to disable it, for Apple EarPods)"
 ask VUP "VOLUME UP"
 ask VDN "VOLUME DOWN"
 echo
 
-[ -n "$VUP$VDN" ] || die "No volume button presses were detected. Nothing was changed."
 [ -n "$VUP" ] && [ "$VUP" = "$VDN" ] && die "VOLUME UP and VOLUME DOWN send the same code. Nothing was changed."
 for v in "$VUP" "$VDN"; do
   [ -n "$v" ] && [ "$v" = "$PLAY" ] && die "A volume button sends the same code as the middle button. Nothing was changed."
 done
 
+is_middle() {
+  case "$1 $2" in 226\ *|164\ *|*\ HEADSETHOOK|*\ MEDIA_PLAY_PAUSE) return 0 ;; esac
+  return 1
+}
+
 KL_NAME="$(echo "$NAME" | sed 's/[^a-zA-Z0-9_-]/_/g').kl"
 KL="$MODDIR/system/usr/keylayout/$KL_NAME"
 mkdir -p "${KL%/*}" "$MODDIR/system/vendor/usr/keylayout" || die "Could not write to $MODDIR"
+entries=$(
+  [ -n "$PLAY" ] && echo "$PLAY HEADSETHOOK"
+  [ -n "$VUP" ] && echo "$VUP VOLUME_UP"
+  [ -n "$VDN" ] && echo "$VDN VOLUME_DOWN"
+  awk '$1 == "key" && NF >= 3 { print $2, $3 }' "$KL" 2>/dev/null
+  printf '%s\n' "226 HEADSETHOOK" "114 VOLUME_DOWN" "115 VOLUME_UP" \
+    "163 MEDIA_NEXT" "165 MEDIA_PREVIOUS" "582 VOICE_ASSIST"
+)
 used=" "
-for pair in "$PLAY HEADSETHOOK" "$VUP VOLUME_UP" "$VDN VOLUME_DOWN" \
-            "226 HEADSETHOOK" "114 VOLUME_DOWN" "115 VOLUME_UP" \
-            "163 MEDIA_NEXT" "165 MEDIA_PREVIOUS" "582 VOICE_ASSIST"; do
-  code=${pair%% *}
+echo "$entries" | while read -r code action; do
   [ -n "$code" ] || continue
+  [ -z "$PLAY" ] && is_middle "$code" "$action" && continue
   case "$used" in *" $code "*) continue ;; esac
   used="$used$code "
-  echo "key $code   ${pair#* }"
-done > "$KL" || die "Could not write $KL"
+  echo "key $code   $action"
+done > "$KL.tmp" && mv -f "$KL.tmp" "$KL" || die "Could not write $KL"
 chmod 644 "$KL"
 cp -f "$KL" "$MODDIR/system/vendor/usr/keylayout/$KL_NAME" || die "Could not write vendor key layout"
 
@@ -84,8 +94,8 @@ sed 's/^/    /' "$KL"
 for p in /product /system_ext /odm; do
   [ -f "$p/usr/keylayout/$KL_NAME" ] && echo "! Warning: $p/usr/keylayout/$KL_NAME overrides this module's copy."
 done
-[ -z "$PLAY" ] && echo "- Middle button skipped; it keeps its default mapping."
-[ -z "$VUP" ] && echo "! VOLUME UP was not detected."
-[ -z "$VDN" ] && echo "! VOLUME DOWN was not detected."
+[ -z "$PLAY" ] && echo "- Middle button DISABLED (stops Apple EarPods cutting off the mic). Run this again and press it to turn it back on."
+[ -z "$VUP" ] && echo "- VOLUME UP not detected; kept its previous mapping."
+[ -z "$VDN" ] && echo "- VOLUME DOWN not detected; kept its previous mapping."
 echo
 echo "*** Done. Reboot for the new key layout to take effect. ***"

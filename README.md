@@ -20,6 +20,12 @@ Install the .zip file in release using the Magisk manager
 
 Volume down may not be detected on the Odin 3.
 
+## Apple EarPods (3.5mm):
+
+If the mic or recording stops right after it starts, run the Action and don't press the middle button when asked. This disables the middle button so the mic stays on. Run it again and press the middle button to turn it back on.
+
+The EarPods volume buttons don't work on the Odin 3.
+
 ## Sound quality:
 
 Wired earphone playback and mic use HiFi mode.
